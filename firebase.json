@@ -1,0 +1,32 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": ["node_modules", ".git", "firebase-debug.log", "firebase-debug.*.log"]
+    }
+  ],
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "mediconnect-7eebc",
+          "appId": "1:816304579882:android:8bf5d1f4567a83feed6a53",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "mediconnect-7eebc",
+          "configurations": {
+            "android": "1:816304579882:android:8bf5d1f4567a83feed6a53"
+          }
+        }
+      }
+    }
+  }
+}

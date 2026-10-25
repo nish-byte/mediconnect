@@ -1,0 +1,55 @@
+.env
+.env.*
+!.env.example
+!.env.sample
+
+node_modules/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+.gradle/
+.DS_Store
+
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+AuthKey_*.p8
+service-account*.json
+firebase-adminsdk*.json
+
+backend/.mongodb-data/
+
+# Secrets and credentials
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/*.pem
+**/*.p12
+**/*.jks
+**/*.keystore
+**/AuthKey_*.p8
+
+# Local databases and dependencies
+**/.mongodb-data/
+**/node_modules/
+
+# Generated build files and IDE settings
+.idea/
+.DS_Store
+
+# Local npm cache
+backend/.npm-cache/
+.npm/
+
+# Runtime logs
+*.log
+backend/api.log
+backend/mongodb.log
+
+# IDE files
+.idea/
