@@ -8,18 +8,31 @@ import 'services/notification_service.dart';
 
 final appNavigatorKey = GlobalKey<NavigatorState>();
 
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  debugPrint('STARTUP 1: Flutter initialized');
 
-  await Firebase.initializeApp();
+  try {
+    await Firebase.initializeApp();
+    debugPrint('STARTUP 2: Firebase initialized');
 
-  FirebaseMessaging.onBackgroundMessage(
-    firebaseMessagingBackgroundHandler,
-  );
+    FirebaseMessaging.onBackgroundMessage(
+      firebaseMessagingBackgroundHandler,
+    );
+    debugPrint('STARTUP 3: Background handler registered');
 
-  await NotificationService.instance.initialize();
-  await AppService.instance.initialize();
+    await NotificationService.instance.initialize();
+    debugPrint('STARTUP 4: Notifications initialized');
 
+    await AppService.instance.initialize();
+    debugPrint('STARTUP 5: App service initialized');
+  } catch (e, stack) {
+    debugPrint('STARTUP ERROR: $e');
+    debugPrintStack(stackTrace: stack);
+  }
+
+  debugPrint('STARTUP 6: Launching app');
   runApp(const MediConnectApp());
 }
 

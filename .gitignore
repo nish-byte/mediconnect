@@ -53,3 +53,7 @@ backend/mongodb.log
 
 # IDE files
 .idea/
+
+# Local backups and IDE artifacts
+/ios_backup_before_podfile/
+*.iml

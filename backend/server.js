@@ -231,5 +231,25 @@ app.patch('/appointments/:id', requireAuth, async (req, res, next) => {
 });
 
 app.use((error, _req, res, _next) => { console.error(error); res.status(500).json({ message: 'The server could not complete this request.' }); });
-async function start() { await mongoose.connect(mongoUri); console.log(`Connected to MongoDB database: ${mongoose.connection.name}`); app.listen(port, '127.0.0.1', () => console.log(`MediConnect API listening on http://127.0.0.1:${port}`)); }
-start().catch((error) => { console.error('Unable to start MediConnect API:', error); process.exit(1); });
+async function start() {
+  try {
+    await mongoose.connect(mongoUri);
+
+    console.log(
+      `Connected to MongoDB database: ${mongoose.connection.name}`
+    );
+
+    const server = app.listen(port, '0.0.0.0', () => {
+      console.log(`MediConnect API listening on port ${port}`);
+    });
+
+    server.on('error', (error) => {
+      console.error('API server error:', error);
+    });
+  } catch (error) {
+    console.error('Unable to start MediConnect API:', error);
+    process.exit(1);
+  }
+}
+
+start();

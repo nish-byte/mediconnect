@@ -1,129 +1,195 @@
-# MediConnect — Flutter + Firebase rebuild
 
-This project recreates the MediConnect UI shown in the reference screenshots and wires the core patient/doctor flows to **Firebase Authentication + Cloud Firestore**.
+# MediConnect
 
-## Included
+A full-stack healthcare appointment management application built with Flutter, Node.js, Express and MongoDB, featuring dedicated patient and doctor interfaces, appointment scheduling, payment integration and notifications.
 
-### Patient
-- Splash screen
-- Role selection
-- Email/password login + registration
-- Forgot password
-- Patient dashboard
-- Search/filter doctors
-- Doctor cards with specialization, experience, rating and fee
-- Appointment date/time selection
-- Reason for visit
-- Appointment persistence in Firestore
-- Upcoming/all appointments
-- Cancel appointment
-- Editable patient profile
-- Logout
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
+![Razorpay](https://img.shields.io/badge/Razorpay-02042B?logo=razorpay&logoColor=white)
 
-### Doctor
-- Separate doctor login/register flow
-- Doctor dashboard statistics
-- Upcoming appointments
-- Patient details
-- Consultation notes
-- Prescription field
-- Complete consultation
-- Editable doctor profile
-- Logout
+## Overview
 
-## Firebase setup (required once)
+MediConnect is an academic software engineering project designed to simplify interactions between patients and healthcare providers through a unified application.
 
-The generated `lib/firebase_options.dart` is intentionally a placeholder because Firebase configuration is unique to your Firebase project.
+The project combines a Flutter frontend with a REST API backend, database persistence, role-based interfaces and third-party service integrations.
 
-1. Install Flutter and make sure `flutter doctor` is clean enough for the platform you want to run.
-2. Install Firebase CLI and log in:
+## Features
 
-```bash
-firebase login
+### Patient Portal
+
+- Patient registration and authentication
+- Dedicated patient dashboard
+- Doctor discovery and filtering
+- Doctor profiles and consultation fees
+- Appointment scheduling
+- Appointment history and cancellation
+- Patient profile management
+- Payment integration
+
+### Doctor Portal
+
+- Doctor registration and authentication
+- Dedicated doctor dashboard
+- Upcoming appointment management
+- Patient information
+- Consultation notes and prescriptions
+- Consultation completion
+- Doctor profile management
+
+### Additional Integrations
+
+- Razorpay payment integration
+- Firebase Cloud Messaging
+- Local notifications
+- Local preference storage
+- REST API communication
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Flutter, Dart |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| API Communication | HTTP, REST |
+| Payments | Razorpay |
+| Notifications | Firebase Cloud Messaging, Flutter Local Notifications |
+| Local Storage | SharedPreferences |
+| Configuration | dotenv |
+| Version Control | Git, GitHub |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Patient Interface] --> C[Flutter Application]
+    B[Doctor Interface] --> C
+    C -->|HTTP REST API| D[Node.js and Express]
+    D --> E[(MongoDB)]
+    C --> F[Razorpay Integration]
+    D --> F
+    C --> G[Firebase Messaging]
+    C --> H[Local Storage and Notifications]
 ```
 
-3. Install FlutterFire CLI:
+## Project Structure
 
-```bash
-dart pub global activate flutterfire_cli
+```text
+mediconnect/
+├── lib/
+│   ├── main.dart
+│   ├── models.dart
+│   ├── theme.dart
+│   ├── screens/
+│   │   ├── auth_screens.dart
+│   │   ├── doctor_screens.dart
+│   │   ├── patient_screens.dart
+│   │   └── payment_screen.dart
+│   └── services/
+│       ├── app_service.dart
+│       ├── local_store.dart
+│       └── notification_service.dart
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── .env.example
+├── functions/
+├── assets/
+├── android/
+├── ios/
+├── test/
+├── pubspec.yaml
+└── README.md
 ```
 
-4. From this project folder, generate the native Flutter platform folders first (the source bundle intentionally keeps them out so it stays small):
+## Getting Started
+
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- Node.js 20 or later
+- npm
+- MongoDB
+- Firebase project for messaging configuration
+- Razorpay test account for payment integration
+
+### 1. Clone the Repository
 
 ```bash
-flutter create .
+git clone https://github.com/nish-byte/mediconnect.git
+cd mediconnect
 ```
 
-Then install packages and connect the app to Firebase:
+### 2. Configure the Backend
+
+```bash
+cd backend
+npm ci
+cp .env.example .env
+```
+
+Configure the environment variables in `.env` using your own development credentials.
+
+Ensure that MongoDB is running and accessible before starting the backend.
+
+```bash
+npm start
+```
+
+For development with automatic restart:
+
+```bash
+npm run dev
+```
+
+### 3. Configure the Flutter Application
+
+From the project root:
 
 ```bash
 flutter pub get
-flutterfire configure
 ```
 
-Select your Firebase project and the platforms you need (Android/iOS/Web). FlutterFire will generate the real `lib/firebase_options.dart`.
+Configure the backend URL in the application service according to your development environment and target device.
 
-5. In Firebase Console, enable:
-- Authentication → Sign-in method → Email/Password
-- Firestore Database → Create database
+Configure your own Firebase project and Razorpay test credentials where required.
 
-6. Deploy the included Firestore rules:
-
-```bash
-firebase deploy --only firestore:rules
-```
-
-7. Deploy the included indexes too:
-
-```bash
-firebase deploy --only firestore
-```
-
-8. Run:
+### 4. Run the Application
 
 ```bash
 flutter run
 ```
 
-## Important
+Platform-specific configuration may be required for Android and iOS.
 
-Do **not** paste a service-account JSON into the Flutter app. Firebase client configuration is generated by FlutterFire. The app uses Firebase Auth for credentials and Firestore for users, doctors and appointments.
+## Security and Configuration
 
-## Firestore collections
+- Environment files are excluded from version control.
+- Backend configuration uses environment variables.
+- Generated dependencies, build outputs and runtime logs are excluded.
+- Password hashing is implemented on the backend.
+- Payment testing should use sandbox credentials.
+- Use synthetic patient information during development and demonstrations.
 
-```text
-users/{uid}
-  name
-  email
-  role: patient | doctor
-  phone
-  createdAt
+## Project Status
 
- doctors/{uid}
-  name
-  email
-  specialization
-  experience
-  rating
-  fee
-  phone
+This repository preserves the academic implementation of MediConnect.
 
-appointments/{appointmentId}
-  patientId
-  doctorId
-  doctorName
-  specialization
-  dateTime
-  reason
-  fee
-  status: upcoming | completed | cancelled
-  patientName
-  patientEmail
-  notes
-  prescription
-  createdAt
-```
+It is intended for educational and portfolio purposes. It has not been certified for clinical use, production healthcare deployment or regulatory compliance.
 
-## UI note
+## Learning Outcomes
 
-The screenshots are used as the visual target: blue healthcare header, light-blue page background, lavender doctor cards, rounded white cards, bottom navigation, appointment flow and patient/doctor role split. The implementation is responsive so it works on a phone and scales to a wider desktop/tablet preview.
+- Full-stack application development
+- Flutter UI development
+- REST API design and integration
+- MongoDB database integration
+- Authentication and session management
+- Third-party payment integration
+- Push and local notifications
+- Environment configuration and version control
